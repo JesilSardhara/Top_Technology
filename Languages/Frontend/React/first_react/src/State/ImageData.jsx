@@ -3,7 +3,7 @@ import React from "react";
 function ImageData() {
     return(
         <div>
-            <img src="https://tse2.mm.bing.net/th/id/OIP.foa2r5QsTF3q9amgB1XSowHaE8?r=0&rs=1&pid=ImgDetMain&o=7&rm=3" alt="demo" width ="300"/>
+            <img src="https://geekymint.com/wp-content/uploads/2020/09/DfFD2qSX4AE7JYQ.jpg" alt="demo" width ="300"/>
             
         </div>
     );

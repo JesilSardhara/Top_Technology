@@ -21,11 +21,15 @@ import ImageData from "./ImageData";
 
                 <button onClick={()=>setdata({...data,count : data.count+1})}>Incriment</button>
                 <button onClick={()=>setdata({...data,count:data.count-1 })}>DEcriment</button>
+                <button onClick={()=>setdata({...data,count:data.count *0})}>reset</button>
 
                 <hr />
                 <br />
                 <button onClick={()=>setdata({...data,isImage:true})}>Show</button>
-                <button onClick={()=>setdata({...data,isImage:false})}>hide</button>    
+                <button onClick={()=>setdata({...data,isImage:false})}>hide</button>
+                <button onClick={()=>setdata({...data,isImage:!data.isImage})}>tougle</button> 
+                {/* <br />           */}
+                <hr />
                 {
                     data.isImage?<ImageData/>:false 
                 }
