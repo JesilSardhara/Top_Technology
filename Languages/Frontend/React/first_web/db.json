@@ -1,0 +1,66 @@
+{
+  "admin": [
+    {
+      "id": "1",
+      "name": "admin",
+      "email": "admin@gmail.com",
+      "password": "1234"
+    },
+    {
+      "id": "2",
+      "name": "jec",
+      "email": "jec@gmail.com",
+      "password": "1234567"
+    }
+  ],
+  "user": [
+    {
+      "id": "1",
+      "name": "jay",
+      "email": "jay@gmail.com",
+      "password": "1234",
+      "status": "unblocked"
+    },
+    {
+      "id": "2",
+      "name": "arya",
+      "email": "arya@gmail.com",
+      "password": "1234",
+      "status": "unblocked"
+    },
+    {
+      "id": "3",
+      "name": "dev",
+      "email": "dev@gmail.com",
+      "password": "1234",
+      "status": "unblocked"
+    }
+  ],
+  "services": [
+    {
+      "id": "1",
+      "name": "bussiness visa",
+      "desc": "Bussiness visa can apply to mony surat,ahmedabad,rajkot",
+      "img": "https://globalvisanet.com/wp-content/uploads/2024/11/Business-visa-Type.jpg"
+    },
+    {
+      "id": "2",
+      "name": "Student visa",
+      "desc": "Student visa can apply to mony surat,ahmedabad,rajkot",
+      "img": "https://tse2.mm.bing.net/th/id/OIP.TBqUrs3BMPQxeCOJMKB82QHaFj?r=0&rs=1&pid=ImgDetMain&o=7&rm=3"
+    },
+    {
+      "id": "3",
+      "name": "Job visa",
+      "desc": "Job visa can apply to mony surat,ahmedabad,rajkot america olso",
+      "img": "https://visa-website-design-sample-01.webbuilder.lk/img/1.webp"
+    },
+    {
+      "name": "Investment visa",
+      "img": "investmehttps://accountingbolla.com/wp-content/uploads/ChatGPT-Image-Apr-2-2025-09_38_58-PM.pngnt visa img",
+      "desc": "Italic Invastore visa for investing Your Mony... get more mony",
+      "id": "OLAnWLAcG9U"
+    }
+  ],
+  "$schema": "./node_modules/json-server/schema.json"
+}

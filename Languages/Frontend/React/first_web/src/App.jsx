@@ -1,31 +1,145 @@
-import React from 'react';
-import { BrowserRouter, Routes, Route } from 'react-router-dom';
-import Header from './website/Common/Header';
-import Footer from './website/Common/Footer';
-import Home from './website/Common/pages/Home';
-import About from './website/Common/pages/About';
-import Service from './website/Common/pages/Service';
-import Office from './website/Common/pages/Office';
-import Testimonial from './website/Common/pages/Testimonial';
-import Contact from './website/Common/pages/Contact';
+import { useEffect, useRef } from 'react'
+import Home from './website/Pages/Home'
+import { BrowserRouter, Routes, Route, useLocation } from 'react-router-dom'
+import About from './website/Pages/About'
+import Services from './website/Pages/Service'
+import Contact from './website/Pages/Contact'
+import Testimonials from './website/Pages/Testimonial'
+import Training from './website/Pages/Training'
+import Features from './website/Pages/Feature'
+import Contries from './website/Pages/Contries'
+import NotFound from './website/Pages/NotFounf'
+import Dashboard from './admin/Apages/Dashboard'
+import ServicesManage from './admin/Apages/ServicesManage'
+import ServiceAdd from './admin/Apages/ServiceAdd'
+import { fetchAllApiData } from './api/api'
 
-function App() {
-  return (
-    <BrowserRouter>
-      <Header />
-      <main>
-        <Routes>
-          <Route path="/" element={<Home />} />
-          <Route path="/about" element={<About />} />
-          <Route path="/service" element={<Service />} />
-          <Route path="/office" element={<Office />} />
-          <Route path="/testimonial" element={<Testimonial />} />
-          <Route path="/contact" element={<Contact />} />
-        </Routes>
-      </main>
-      <Footer />
-    </BrowserRouter>
-  );
+function RouteEffects() {
+  const { pathname } = useLocation()
+
+  useEffect(() => {
+    window.scrollTo(0, 0)
+
+    let wow = null
+    if (typeof window.WOW === 'function') {
+      wow = new window.WOW()
+      wow.init()
+    }
+
+    const $ = window.jQuery
+    if ($) {
+      const $carousel = $('.testimonial-carousel')
+      if ($carousel.length && typeof $carousel.owlCarousel === 'function') {
+        if ($carousel.hasClass('owl-loaded')) {
+          $carousel.trigger('destroy.owl.carousel')
+        }
+        $carousel.owlCarousel({
+          autoplay: true,
+          smartSpeed: 2000,
+          center: false,
+          dots: false,
+          loop: true,
+          margin: 25,
+          nav: true,
+          navText: [
+            '<i class="bi bi-arrow-left"></i>',
+            '<i class="bi bi-arrow-right"></i>',
+          ],
+          responsiveClass: true,
+          responsive: {
+            0: { items: 1 },
+            576: { items: 1 },
+            768: { items: 2 },
+            992: { items: 2 },
+            1200: { items: 2 },
+          },
+        })
+      }
+
+      const $counters = $('[data-toggle="counter-up"]')
+      if ($counters.length && typeof $counters.counterUp === 'function') {
+        $counters.each(function () {
+          const $el = $(this)
+          if (!$el.attr('data-num')) {
+            $el.attr('data-num', $el.text())
+          } else {
+            $el.text($el.attr('data-num'))
+          }
+        })
+        $counters.counterUp({
+          delay: 5,
+          time: 2000,
+        })
+      }
+    }
+
+    const heroCarouselEl = document.getElementById('carouselId')
+    let heroCarouselInstance = null
+    if (heroCarouselEl && typeof window.bootstrap?.Carousel === 'function') {
+      const Carousel = window.bootstrap.Carousel
+      const existing =
+        typeof Carousel.getInstance === 'function'
+          ? Carousel.getInstance(heroCarouselEl)
+          : null
+      if (!existing) {
+        heroCarouselInstance = new Carousel(heroCarouselEl)
+      }
+    }
+
+    return () => {
+      if (wow && typeof wow.stop === 'function') {
+        wow.stop()
+      }
+      if (window.Waypoint && typeof window.Waypoint.destroyAll === 'function') {
+        window.Waypoint.destroyAll()
+      }
+      if (heroCarouselInstance && typeof heroCarouselInstance.dispose === 'function') {
+        heroCarouselInstance.dispose()
+      }
+      if (window.jQuery) {
+        const $carousel = window.jQuery('.testimonial-carousel')
+        if ($carousel.length && $carousel.hasClass('owl-loaded')) {
+          $carousel.trigger('destroy.owl.carousel')
+        }
+      }
+    }
+  }, [pathname])
+
+  return null
 }
 
-export default App;
+function App() {
+  const initialFetchDone = useRef(false)
+
+  useEffect(() => {
+    if (initialFetchDone.current) return
+    initialFetchDone.current = true
+    fetchAllApiData()
+  }, [])
+
+  return (
+   
+      <BrowserRouter>
+          <RouteEffects />
+          <Routes>
+            <Route path="/" element={<Home />} />
+            <Route path="/about" element={<About />} />
+            <Route path="/services" element={<Services />} />
+            <Route path="/contact" element={<Contact />} />
+            <Route path="/testimonials" element={<Testimonials />} />
+            <Route path="/training" element={<Training />} />
+            <Route path="/features" element={<Features />} />
+            <Route path="/countries" element={<Contries />} />
+            {/*<Route path="/admin" element={<Admin />} />*/}
+            <Route path="/dash" element={<Dashboard />} />
+            <Route path="/servicesmanage" element={<ServicesManage />} />
+            <Route path="/servicemange" element={<ServicesManage />} />
+            <Route path="/serviceadd" element={<ServiceAdd />} />
+            <Route path="*" element={<NotFound />} />
+
+          </Routes>
+      </BrowserRouter>
+  )
+}
+
+export default App
