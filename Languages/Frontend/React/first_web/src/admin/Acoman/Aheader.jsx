@@ -1,13 +1,15 @@
 import { Link, NavLink } from 'react-router-dom'
+import { getLoggedInAdmin } from '../../utils/auth'
 
 function Aheader() {
+  const admin = getLoggedInAdmin()
   return (
     <div>
            <div>
         {/* Navbar & Hero Start */}
         <div className="container-fluid nav-bar p-0">
           <nav className="navbar navbar-expand-lg navbar-light bg-white px-4 px-lg-5 py-3 py-lg-0">
-            <Link to="/" className="navbar-brand p-0">
+            <Link to="/dash" className="navbar-brand p-0">
               <h1 className="display-5 text-secondary m-0">Dashboard</h1>
               {/* <img src="/img/logo.png" alt="Logo"> */}
             </Link>
@@ -17,6 +19,7 @@ function Aheader() {
             <div className="collapse navbar-collapse" id="navbarCollapse">
               <div className="navbar-nav ms-auto py-0">
                 <NavLink to="/" end className="nav-item nav-link">Home</NavLink>
+                <NavLink to="/dash" className="nav-item nav-link">Dashboard</NavLink>
                 <NavLink to="/about" className="nav-item nav-link">About</NavLink>
                 <div className="nav-item dropdown">
                   <a href="#" className="nav-link" data-bs-toggle="dropdown"><span className="dropdown-toggle">Service Manage</span></a>
@@ -36,6 +39,11 @@ function Aheader() {
                 </div>
                 <NavLink to="/contact" className="nav-item nav-link">Contact</NavLink>
               </div>
+              {admin?.name && (
+                <span className="badge bg-primary text-white rounded-pill py-2 px-3 me-3 mb-3 mb-lg-0">
+                  {admin.name} login
+                </span>
+              )}
               <button className="btn btn-primary btn-md-square border-secondary mb-3 mb-md-3 mb-lg-0 me-3" data-bs-toggle="modal" data-bs-target="#searchModal"><i className="fas fa-search" /></button>
               <Link to="/contact" className="btn btn-primary border-secondary rounded-pill py-2 px-4 px-lg-3 mb-3 mb-md-3 mb-lg-0">Get A Quote</Link>
             </div>

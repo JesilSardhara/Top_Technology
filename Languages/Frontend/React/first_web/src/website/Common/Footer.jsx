@@ -1,3 +1,5 @@
+import { Link } from 'react-router-dom'
+
 function Footer() {
   return (
     <div>
@@ -41,12 +43,12 @@ function Footer() {
             <div className="col-md-6 col-lg-6 col-xl-3">
               <div className="footer-item d-flex flex-column">
                 <h4 className="text-secondary mb-4">Our Services</h4>
-                <a href="#" className="footer-link"><i className="fas fa-angle-right me-2" /> Business</a>
-                <a href="#" className="footer-link"><i className="fas fa-angle-right me-2" /> Evaluation</a>
-                <a href="#" className="footer-link"><i className="fas fa-angle-right me-2" /> Migrate</a>
-                <a href="#" className="footer-link"><i className="fas fa-angle-right me-2" /> Study</a>
-                <a href="#" className="footer-link"><i className="fas fa-angle-right me-2" /> Counselling</a>
-                <a href="#" className="footer-link"><i className="fas fa-angle-right me-2" /> Work / Career</a>
+                <Link to="/services" className="footer-link"><i className="fas fa-angle-right me-2" /> Business</Link>
+                <Link to="/services" className="footer-link"><i className="fas fa-angle-right me-2" /> Evaluation</Link>
+                <Link to="/services" className="footer-link"><i className="fas fa-angle-right me-2" /> Migrate</Link>
+                <Link to="/services" className="footer-link"><i className="fas fa-angle-right me-2" /> Study</Link>
+                <Link to="/services" className="footer-link"><i className="fas fa-angle-right me-2" /> Counselling</Link>
+                <Link to="/services" className="footer-link"><i className="fas fa-angle-right me-2" /> Work / Career</Link>
               </div>
             </div>
             <div className="col-md-6 col-lg-6 col-xl-3">

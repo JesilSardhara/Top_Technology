@@ -1,4 +1,5 @@
 import { useEffect, useState } from 'react'
+import { Link } from 'react-router-dom'
 import Aheader from '../Acoman/Aheader'
 import Apageheader from '../Acoman/Apageheader'
 import { deleteService, getServices, updateService } from '../../api/api'
@@ -89,7 +90,14 @@ function ServicesManage() {
             )}
 
             {!loading && (
-              <div className="table-responsive">
+              <div>
+                <div className="d-flex justify-content-between align-items-center mb-3">
+                  <h4 className="mb-0">Services</h4>
+                  <Link to="/serviceadd" className="btn btn-primary btn-sm">
+                    Add Service
+                  </Link>
+                </div>
+                <div className="table-responsive">
                 <table className="table align-middle">
                   <thead>
                     <tr className="text-secondary">
@@ -163,6 +171,7 @@ function ServicesManage() {
                     )}
                   </tbody>
                 </table>
+                </div>
               </div>
             )}
 

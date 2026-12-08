@@ -1,6 +1,8 @@
 import { Link, NavLink } from 'react-router-dom'
+import { getLoggedInUser } from '../../utils/auth'
 
-function Header() {
+function Header({ showUserName = false }) {
+  const user = showUserName ? getLoggedInUser() : null
   return (
     <div>
 
@@ -28,7 +30,9 @@ function Header() {
               <div className="d-inline-flex align-items-center" style={{ height: 45 }}>
                 <a href="#" className="text-muted me-2"> Help</a><small> / </small>
                 <a href="#" className="text-muted mx-2"> Support</a><small> / </small>
-                <Link to="/contact" className="text-muted ms-2"> Contact</Link>
+                <Link to="/contact" className="text-muted mx-2"> Contact</Link><small> / </small>
+                <Link to="/ulogin" className="text-muted mx-2"> User Login</Link><small> / </small>
+                <Link to="/alogin" className="text-muted ms-2"> Admin Login</Link>
               </div>
             </div>
           </div>
@@ -60,6 +64,11 @@ function Header() {
                 </div>
                 <NavLink to="/contact" className="nav-item nav-link">Contact</NavLink>
               </div>
+              {showUserName && user?.name && (
+                <span className="badge bg-primary text-white rounded-pill py-2 px-3 me-3 mb-3 mb-lg-0">
+                  {user.name} login
+                </span>
+              )}
               <button className="btn btn-primary btn-md-square border-secondary mb-3 mb-md-3 mb-lg-0 me-3" data-bs-toggle="modal" data-bs-target="#searchModal"><i className="fas fa-search" /></button>
               <Link to="/contact" className="btn btn-primary border-secondary rounded-pill py-2 px-4 px-lg-3 mb-3 mb-md-3 mb-lg-0">Get A Quote</Link>
             </div>

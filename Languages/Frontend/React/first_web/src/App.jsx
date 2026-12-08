@@ -1,6 +1,6 @@
 import { useEffect, useRef } from 'react'
 import Home from './website/Pages/Home'
-import { BrowserRouter, Routes, Route, useLocation } from 'react-router-dom'
+import { BrowserRouter, Routes, Route, Navigate, useLocation } from 'react-router-dom'
 import About from './website/Pages/About'
 import Services from './website/Pages/Service'
 import Contact from './website/Pages/Contact'
@@ -12,7 +12,20 @@ import NotFound from './website/Pages/NotFounf'
 import Dashboard from './admin/Apages/Dashboard'
 import ServicesManage from './admin/Apages/ServicesManage'
 import ServiceAdd from './admin/Apages/ServiceAdd'
+import Alogin from './admin/Apages/Alogin'
+import Ulogin from './website/Pages/Ulogin'
+import User from './website/Pages/User'
 import { fetchAllApiData } from './api/api'
+
+function AdminRoute({ children }) {
+  const isAdminLoggedIn = Boolean(localStorage.getItem('token'))
+  return isAdminLoggedIn ? children : <Navigate to="/alogin" replace />
+}
+
+function UserRoute({ children }) {
+  const isUserLoggedIn = Boolean(localStorage.getItem('userToken'))
+  return isUserLoggedIn ? children : <Navigate to="/ulogin" replace />
+}
 
 function RouteEffects() {
   const { pathname } = useLocation()
@@ -130,11 +143,15 @@ function App() {
             <Route path="/training" element={<Training />} />
             <Route path="/features" element={<Features />} />
             <Route path="/countries" element={<Contries />} />
-            {/*<Route path="/admin" element={<Admin />} />*/}
-            <Route path="/dash" element={<Dashboard />} />
-            <Route path="/servicesmanage" element={<ServicesManage />} />
-            <Route path="/servicemange" element={<ServicesManage />} />
-            <Route path="/serviceadd" element={<ServiceAdd />} />
+            <Route path="/login" element={<Ulogin />} />
+            <Route path="/ulogin" element={<Ulogin />} />
+            <Route path="/user" element={<UserRoute><User /></UserRoute>} />
+            <Route path="/admin" element={<Alogin />} />
+            <Route path="/alogin" element={<Alogin />} />
+            <Route path="/dash" element={<AdminRoute><Dashboard /></AdminRoute>} />
+            <Route path="/servicesmanage" element={<AdminRoute><ServicesManage /></AdminRoute>} />
+            <Route path="/servicemange" element={<AdminRoute><ServicesManage /></AdminRoute>} />
+            <Route path="/serviceadd" element={<AdminRoute><ServiceAdd /></AdminRoute>} />
             <Route path="*" element={<NotFound />} />
 
           </Routes>
