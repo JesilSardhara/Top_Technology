@@ -13,7 +13,7 @@
       "password": "1234567"
     }
   ],
-  "user": [
+  "users": [
     {
       "id": "1",
       "name": "jay",
@@ -32,6 +32,27 @@
       "id": "3",
       "name": "dev",
       "email": "dev@gmail.com",
+      "password": "1234",
+      "status": "unblocked"
+    },
+    {
+      "id": "4",
+      "name": "pawan",
+      "email": "pawan@gmail.com",
+      "password": "1234",
+      "status": "unblocked"
+    },
+    {
+      "id": "5",
+      "name": "pankaj",
+      "email": "pankaj@gmail.com",
+      "password": "1234",
+      "status": "unblocked"
+    },
+    {
+      "id": "4FvhHCQa5as",
+      "name": "aakas",
+      "email": "aakas@gmail.com",
       "password": "1234",
       "status": "unblocked"
     }

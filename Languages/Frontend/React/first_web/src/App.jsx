@@ -14,17 +14,17 @@ import ServicesManage from './admin/Apages/ServicesManage'
 import ServiceAdd from './admin/Apages/ServiceAdd'
 import Alogin from './admin/Apages/Alogin'
 import Ulogin from './website/Pages/Ulogin'
+import Registration from './website/Common/Registration'
 import User from './website/Pages/User'
 import { fetchAllApiData } from './api/api'
+import { getLoggedInAdmin, getLoggedInUser } from './utils/auth'
 
 function AdminRoute({ children }) {
-  const isAdminLoggedIn = Boolean(localStorage.getItem('token'))
-  return isAdminLoggedIn ? children : <Navigate to="/alogin" replace />
+  return getLoggedInAdmin() ? children : <Navigate to="/alogin" replace />
 }
 
 function UserRoute({ children }) {
-  const isUserLoggedIn = Boolean(localStorage.getItem('userToken'))
-  return isUserLoggedIn ? children : <Navigate to="/ulogin" replace />
+  return getLoggedInUser() ? children : <Navigate to="/ulogin" replace />
 }
 
 function RouteEffects() {
@@ -136,22 +136,42 @@ function App() {
           <RouteEffects />
           <Routes>
             <Route path="/" element={<Home />} />
+            <Route path="/home" element={<Home />} />
+            <Route path="/index.html" element={<Home />} />
             <Route path="/about" element={<About />} />
             <Route path="/services" element={<Services />} />
+            <Route path="/service" element={<Services />} />
             <Route path="/contact" element={<Contact />} />
             <Route path="/testimonials" element={<Testimonials />} />
+            <Route path="/testimonial" element={<Testimonials />} />
             <Route path="/training" element={<Training />} />
             <Route path="/features" element={<Features />} />
+            <Route path="/feature" element={<Features />} />
             <Route path="/countries" element={<Contries />} />
+            <Route path="/country" element={<Contries />} />
             <Route path="/login" element={<Ulogin />} />
             <Route path="/ulogin" element={<Ulogin />} />
+            <Route path="/userlogin" element={<Ulogin />} />
+            <Route path="/user-login" element={<Ulogin />} />
+            <Route path="/register" element={<Registration />} />
+            <Route path="/registration" element={<Registration />} />
+            <Route path="/signup" element={<Registration />} />
+            <Route path="/sign-up" element={<Registration />} />
+            <Route path="/user-register" element={<Registration />} />
+            <Route path="/user-registration" element={<Registration />} />
             <Route path="/user" element={<UserRoute><User /></UserRoute>} />
             <Route path="/admin" element={<Alogin />} />
             <Route path="/alogin" element={<Alogin />} />
+            <Route path="/adminlogin" element={<Alogin />} />
+            <Route path="/admin-login" element={<Alogin />} />
             <Route path="/dash" element={<AdminRoute><Dashboard /></AdminRoute>} />
+            <Route path="/dashboard" element={<AdminRoute><Dashboard /></AdminRoute>} />
             <Route path="/servicesmanage" element={<AdminRoute><ServicesManage /></AdminRoute>} />
+            <Route path="/servicemanage" element={<AdminRoute><ServicesManage /></AdminRoute>} />
+            <Route path="/service-manage" element={<AdminRoute><ServicesManage /></AdminRoute>} />
             <Route path="/servicemange" element={<AdminRoute><ServicesManage /></AdminRoute>} />
             <Route path="/serviceadd" element={<AdminRoute><ServiceAdd /></AdminRoute>} />
+            <Route path="/service-add" element={<AdminRoute><ServiceAdd /></AdminRoute>} />
             <Route path="*" element={<NotFound />} />
 
           </Routes>

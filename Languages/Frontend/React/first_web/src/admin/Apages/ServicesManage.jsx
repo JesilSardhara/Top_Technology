@@ -25,7 +25,7 @@ function ServicesManage() {
       } catch {
         if (!ignore) {
           setErrorMsg(
-            'Unable to load services. Please make sure the JSON server is running on port 7000 (npm run start).'
+            'Unable to load services. Please make sure the JSON server is running on port 3000 (npm run start).'
           )
         }
       } finally {

@@ -36,7 +36,7 @@ function ServiceAdd() {
       navigate('/servicemange')
     } catch {
       setErrorMsg(
-        'Failed to add service. Please make sure JSON Server is running on port 7000.'
+        'Failed to add service. Please make sure JSON Server is running on port 3000.'
       )
     } finally {
       setSubmitting(false)

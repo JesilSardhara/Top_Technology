@@ -16,7 +16,7 @@ function useApi(api) {
             return res.data
         } catch (err) {
             console.error('API data not found:', err)
-            setError('Unable to reach server. Please make sure JSON Server is running on port 7000.')
+            setError('Unable to reach server. Please make sure JSON Server is running on port 3000.')
             return null
         } finally {
             setLoading(false)

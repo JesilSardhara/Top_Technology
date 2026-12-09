@@ -20,7 +20,7 @@ function ServicesSection({ paddingClass = 'py-5' }) {
       } catch {
         if (!ignore) {
           setErrorMsg(
-            'Unable to load services from API (http://localhost:7000/services). Please make sure JSON Server is running on port 7000.'
+            'Unable to load services from API (http://localhost:3000/services). Please make sure JSON Server is running on port 3000.'
           )
         }
       } finally {

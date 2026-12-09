@@ -1,6 +1,6 @@
 import axios from 'axios'
 
-export const API_BASE_URL = 'http://localhost:7000'
+export const API_BASE_URL = 'http://localhost:3000'
 
 const apiClient = axios.create({
   baseURL: API_BASE_URL,
@@ -30,7 +30,13 @@ export function getAdmins(options) {
 }
 
 export function getUsers(options) {
-  return fetchEndpoint('/user', options)
+  return fetchEndpoint('/users', options)
+}
+
+export async function registerUser(payload) {
+  const response = await apiClient.post('/users', payload)
+  console.log('API Response (POST /users):', response.data)
+  return response.data
 }
 
 export function getServices(options) {
@@ -56,7 +62,7 @@ export async function deleteService(id) {
 }
 
 /**
- * Fetch all db.json endpoints (/admin, /user, /services) and log each
+ * Fetch all db.json endpoints (/admin, /users, /services) and log each
  * response or failure in the browser console.
  */
 export async function fetchAllApiData() {
@@ -68,7 +74,7 @@ export async function fetchAllApiData() {
 
   return {
     admin: results[0].status === 'fulfilled' ? results[0].value : [],
-    user: results[1].status === 'fulfilled' ? results[1].value : [],
+    users: results[1].status === 'fulfilled' ? results[1].value : [],
     services: results[2].status === 'fulfilled' ? results[2].value : [],
   }
 }

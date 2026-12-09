@@ -16,3 +16,13 @@ export function getLoggedInUser() {
   if (!localStorage.getItem('userToken')) return null
   return readStoredJson('user')
 }
+
+export function logoutAdmin() {
+  localStorage.removeItem('token')
+  localStorage.removeItem('admin')
+}
+
+export function logoutUser() {
+  localStorage.removeItem('userToken')
+  localStorage.removeItem('user')
+}

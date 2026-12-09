@@ -1,15 +1,16 @@
 import { useState } from 'react'
 import { Link, Navigate, useNavigate } from 'react-router-dom'
-import useApi from '../../customData/useApi'
+import { getAdmins } from '../../api/api'
+import Header from '../../website/Common/Header'
+import Footer from '../../website/Common/Footer'
+import Pageheader from '../../website/Common/Pageheader'
+import { getLoggedInAdmin } from '../../utils/auth'
 
 function Alogin() {
     const navigate = useNavigate()
-    const isAdminLoggedIn = Boolean(localStorage.getItem('token'))
+    const isAdminLoggedIn = Boolean(getLoggedInAdmin())
 
-    const { fetchdata, loading } = useApi(
-        'http://localhost:7000/admin'
-    )
-
+    const [loading, setLoading] = useState(false)
     const [email, setEmail] = useState('')
     const [password, setPassword] = useState('')
     const [errorMsg, setErrorMsg] = useState('')
@@ -21,16 +22,22 @@ function Alogin() {
     const handleLogin = async (e) => {
         e.preventDefault()
         setErrorMsg('')
+        setLoading(true)
 
-        const admins = await fetchdata()
-        if (!Array.isArray(admins)) {
-            setErrorMsg('Unable to connect to server. Please make sure JSON Server is running on port 7000.')
+        let admins
+        try {
+            admins = await getAdmins()
+        } catch {
+            setErrorMsg('Unable to connect to server. Please make sure JSON Server is running on port 3000.')
             return
+        } finally {
+            setLoading(false)
         }
 
+        const normalizedEmail = email.trim().toLowerCase()
         const admin = admins.find((item) =>
-            item.email === email.trim() &&
-            item.password === password
+            String(item.email || '').trim().toLowerCase() === normalizedEmail &&
+            String(item.password ?? '') === password
         )
 
         if (admin) {
@@ -50,56 +57,68 @@ function Alogin() {
     }
 
     return (
-        <div className="container mt-5 py-5">
-            <div className="card p-4 mx-auto shadow"
-                style={{ maxWidth: '400px' }}>
+        <div>
+            <Header />
+            <Pageheader title="Admin Login" name="Admin Login" />
+            <div className="container py-5">
+                <div className="card p-4 mx-auto shadow"
+                    style={{ maxWidth: '400px' }}>
 
-                <h2 className="text-center mb-4">
-                    Admin Login
-                </h2>
+                    <h2 className="text-center mb-4">
+                        Admin Login
+                    </h2>
 
-                {errorMsg && (
-                    <div className="alert alert-danger py-2" role="alert">
-                        {errorMsg}
+                    {errorMsg && (
+                        <div className="alert alert-danger py-2" role="alert">
+                            {errorMsg}
+                        </div>
+                    )}
+
+                    <form onSubmit={handleLogin}>
+                        <div className="mb-3">
+                            <label htmlFor="admin-email" className="form-label">Email</label>
+                            <input
+                                id="admin-email"
+                                type="email"
+                                className="form-control"
+                                placeholder="Enter Email"
+                                value={email}
+                                onChange={(e) => setEmail(e.target.value)}
+                                required
+                            />
+                        </div>
+
+                        <div className="mb-3">
+                            <label htmlFor="admin-password" className="form-label">Password</label>
+                            <input
+                                id="admin-password"
+                                type="password"
+                                className="form-control"
+                                placeholder="Enter Password"
+                                value={password}
+                                onChange={(e) => setPassword(e.target.value)}
+                                required
+                            />
+                        </div>
+
+                        <button
+                            type="submit"
+                            className="btn btn-primary w-100"
+                            disabled={loading}
+                        >
+                            {loading ? 'Loading...' : 'Login'}
+                        </button>
+
+                    </form>
+
+                    <div className="text-center mt-3">
+                        <Link to="/" className="text-decoration-none">
+                            Back to Home
+                        </Link>
                     </div>
-                )}
-
-                <form onSubmit={handleLogin}>
-
-                    <input
-                        type="email"
-                        className="form-control mb-3"
-                        placeholder="Enter Email"
-                        value={email}
-                        onChange={(e) => setEmail(e.target.value)}
-                        required
-                    />
-
-                    <input
-                        type="password"
-                        className="form-control mb-3"
-                        placeholder="Enter Password"
-                        value={password}
-                        onChange={(e) => setPassword(e.target.value)}
-                        required
-                    />
-
-                    <button
-                        type="submit"
-                        className="btn btn-primary w-100"
-                        disabled={loading}
-                    >
-                        {loading ? 'Loading...' : 'Login'}
-                    </button>
-
-                </form>
-
-                <div className="text-center mt-3">
-                    <Link to="/" className="text-decoration-none">
-                        Back to Home
-                    </Link>
                 </div>
             </div>
+            <Footer />
         </div>
     )
 }
