@@ -33,9 +33,21 @@ export function getUsers(options) {
   return fetchEndpoint('/users', options)
 }
 
+export async function getUserById(id) {
+  const response = await apiClient.get(`/users/${id}`)
+  console.log(`API Response (GET /users/${id}):`, response.data)
+  return response.data
+}
+
 export async function registerUser(payload) {
   const response = await apiClient.post('/users', payload)
   console.log('API Response (POST /users):', response.data)
+  return response.data
+}
+
+export async function updateUser(id, payload) {
+  const response = await apiClient.patch(`/users/${id}`, payload)
+  console.log(`API Response (PATCH /users/${id}):`, response.data)
   return response.data
 }
 

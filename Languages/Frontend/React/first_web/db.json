@@ -16,10 +16,10 @@
   "users": [
     {
       "id": "1",
-      "name": "jay",
+      "name": "jay patel",
       "email": "jay@gmail.com",
       "password": "1234",
-      "status": "unblocked"
+      "status": "active"
     },
     {
       "id": "2",
@@ -54,7 +54,7 @@
       "name": "aakas",
       "email": "aakas@gmail.com",
       "password": "1234",
-      "status": "unblocked"
+      "status": "active"
     }
   ],
   "services": [

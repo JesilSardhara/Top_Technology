@@ -17,6 +17,19 @@ export function getLoggedInUser() {
   return readStoredJson('user')
 }
 
+export function setLoggedInUser(user) {
+  if (!user) return
+  localStorage.setItem(
+    'user',
+    JSON.stringify({
+      id: user.id,
+      name: user.name,
+      email: user.email,
+      status: user.status,
+    })
+  )
+}
+
 export function logoutAdmin() {
   localStorage.removeItem('token')
   localStorage.removeItem('admin')

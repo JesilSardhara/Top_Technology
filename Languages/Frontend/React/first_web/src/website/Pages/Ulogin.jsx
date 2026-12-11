@@ -53,8 +53,9 @@ function Ulogin() {
             return
         }
 
-        if (user.status === 'blocked') {
-            setErrorMsg('Your account is blocked. Please contact support.')
+        const userStatus = String(user.status || '').trim().toLowerCase()
+        if (userStatus === 'blocked' || userStatus === 'deactive' || userStatus === 'inactive') {
+            setErrorMsg('Your account is deactivated. Please contact support.')
             return
         }
 

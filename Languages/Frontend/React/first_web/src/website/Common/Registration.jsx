@@ -73,7 +73,7 @@ function Registration() {
                 name: trimmedName,
                 email: normalizedEmail,
                 password,
-                status: 'unblocked',
+                status: 'active',
             })
 
             setSuccessMsg('Registration successful! Redirecting to login...')

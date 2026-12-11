@@ -1,16 +1,15 @@
-import { useNavigate } from 'react-router-dom'
+import { useState } from 'react'
 import Header from '../Common/Header'
 import Footer from '../Common/Footer'
 import Pageheader from '../Common/Pageheader'
-import { getLoggedInUser, logoutUser } from '../../utils/auth'
+import Userupdate from './Userupdate'
+import { getLoggedInUser } from '../../utils/auth'
 
 function User() {
-    const navigate = useNavigate()
-    const user = getLoggedInUser()
+    const [user, setUser] = useState(() => getLoggedInUser())
 
-    const handleLogout = () => {
-        logoutUser()
-        navigate('/ulogin', { replace: true })
+    const handleUserUpdated = (updatedUser) => {
+        setUser(getLoggedInUser() || updatedUser)
     }
 
     return (
@@ -18,25 +17,17 @@ function User() {
             <Header />
             <Pageheader title="User Page" name="User" />
             <div className="container py-5">
-                <div className="d-flex flex-wrap justify-content-between align-items-center gap-3">
-                    <div>
-                        <h1 className="mb-1">
-                            Welcome, {user?.name || 'User'}
-                        </h1>
-                        {user?.email && (
-                            <p className="text-muted mb-0">
-                                Logged in as {user.email}
-                            </p>
-                        )}
-                    </div>
-                    <button
-                        type="button"
-                        onClick={handleLogout}
-                        className="btn btn-danger rounded-pill px-4 py-2"
-                    >
-                        Logout
-                    </button>
+                <div>
+                    <h1 className="mb-1">
+                        Welcome, {user?.name || 'User'}
+                    </h1>
+                    {user?.email && (
+                        <p className="text-muted mb-0">
+                            Logged in as {user.email}
+                        </p>
+                    )}
                 </div>
+                <Userupdate user={user} onUserUpdated={handleUserUpdated} />
             </div>
             <Footer />
         </div>

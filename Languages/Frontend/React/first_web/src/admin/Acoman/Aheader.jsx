@@ -27,6 +27,7 @@ function Aheader() {
               <div className="navbar-nav ms-auto py-0">
                 <NavLink to="/" end className="nav-item nav-link">Home</NavLink>
                 <NavLink to="/dash" className="nav-item nav-link">Dashboard</NavLink>
+                <NavLink to="/usersmanage" className="nav-item nav-link">Users</NavLink>
                 <NavLink to="/about" className="nav-item nav-link">About</NavLink>
                 <div className="nav-item dropdown">
                   <a href="#" className="nav-link" data-bs-toggle="dropdown" onClick={(e) => e.preventDefault()}><span className="dropdown-toggle">Service Manage</span></a>

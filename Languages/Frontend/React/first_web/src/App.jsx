@@ -12,6 +12,7 @@ import NotFound from './website/Pages/NotFounf'
 import Dashboard from './admin/Apages/Dashboard'
 import ServicesManage from './admin/Apages/ServicesManage'
 import ServiceAdd from './admin/Apages/ServiceAdd'
+import UsersManage from './admin/Apages/UsersManage'
 import Alogin from './admin/Apages/Alogin'
 import Ulogin from './website/Pages/Ulogin'
 import Registration from './website/Common/Registration'
@@ -172,6 +173,10 @@ function App() {
             <Route path="/servicemange" element={<AdminRoute><ServicesManage /></AdminRoute>} />
             <Route path="/serviceadd" element={<AdminRoute><ServiceAdd /></AdminRoute>} />
             <Route path="/service-add" element={<AdminRoute><ServiceAdd /></AdminRoute>} />
+            <Route path="/users" element={<AdminRoute><UsersManage /></AdminRoute>} />
+            <Route path="/usersmanage" element={<AdminRoute><UsersManage /></AdminRoute>} />
+            <Route path="/usermanage" element={<AdminRoute><UsersManage /></AdminRoute>} />
+            <Route path="/user-manage" element={<AdminRoute><UsersManage /></AdminRoute>} />
             <Route path="*" element={<NotFound />} />
 
           </Routes>
