@@ -1,0 +1,73 @@
+
+* {
+  box-sizing: border-box;
+}
+
+body {
+  margin: 0;
+  font-family: Arial, sans-serif;
+  background: #f1f5f9;
+  color: #222;
+}
+
+.app {
+  max-width: 900px;
+  margin: 50px auto;
+  padding: 25px;
+}
+
+header {
+  text-align: center;
+  margin-bottom: 35px;
+}
+
+header h1 {
+  color: #2563eb;
+  font-size: 36px;
+}
+
+header p {
+  color: #64748b;
+}
+
+.connection-card {
+  background: white;
+  padding: 25px;
+  border-radius: 12px;
+  box-shadow: 0 3px 12px #0002;
+}
+
+.connection-card h2 {
+  color: #2563eb;
+  margin-top: 0;
+  border-bottom: 1px solid #e2e8f0;
+  padding-bottom: 15px;
+}
+
+.connection-card p {
+  font-size: 16px;
+  margin: 18px 0;
+}
+
+.ready {
+  color: #15803d;
+  font-weight: bold;
+  background: #dcfce7;
+  padding: 12px;
+  border-radius: 7px;
+}
+
+.error-box {
+  background: #fee2e2;
+  color: #b91c1c;
+  padding: 15px;
+  border-radius: 8px;
+}
+
+.error-box h3 {
+  margin-top: 0;
+}
+
+.error-box li {
+  margin: 8px 0;
+}
