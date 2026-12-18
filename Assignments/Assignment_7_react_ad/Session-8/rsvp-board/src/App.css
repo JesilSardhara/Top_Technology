@@ -1,0 +1,62 @@
+
+/* SESSION 8 CSS */
+
+.filter-bar {
+  background: #f8fafc;
+  padding: 18px;
+  margin: 20px 0;
+  border-radius: 10px;
+}
+
+.filter-bar h2 {
+  color: #2563eb;
+  margin-top: 0;
+}
+
+.filter-buttons {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 10px;
+}
+
+.filter-buttons button {
+  background: #64748b;
+}
+
+.filter-buttons button.active-filter {
+  background: #2563eb;
+  outline: 2px solid #93c5fd;
+}
+
+.guest-actions {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 8px;
+}
+
+.guest-actions button {
+  padding: 9px 12px;
+  font-size: 12px;
+}
+
+.guest-actions .delete-btn {
+  background: #dc2626;
+}
+
+.guest-actions .delete-btn:hover {
+  background: #991b1b;
+}
+
+.guest-info {
+  flex: 1;
+}
+
+.guest-table > p {
+  color: #64748b;
+}
+
+@media (max-width: 750px) {
+  .guest-actions {
+    width: 100%;
+  }
+}
