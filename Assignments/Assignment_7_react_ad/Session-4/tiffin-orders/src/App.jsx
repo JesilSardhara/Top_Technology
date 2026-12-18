@@ -1,12 +1,12 @@
 
 import React from "react";
-import OrderSlip from "./components/OrderSlip";
+import OrderBook from "./components/OrderBook";
 import "./App.css";
 
 function App() {
   return (
-    <div>
-      <OrderSlip />
+    <div className="app">
+      <OrderBook />
     </div>
   );
 }
