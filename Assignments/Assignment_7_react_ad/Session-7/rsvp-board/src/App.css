@@ -1,0 +1,167 @@
+
+* {
+  box-sizing: border-box;
+}
+
+body {
+  margin: 0;
+  font-family: Arial, sans-serif;
+  background: #f1f5f9;
+  color: #222;
+}
+
+.app {
+  max-width: 1200px;
+  margin: auto;
+  padding: 25px;
+}
+
+header {
+  text-align: center;
+  margin-bottom: 30px;
+}
+
+header h1 {
+  color: #2563eb;
+  margin-bottom: 8px;
+}
+
+header p {
+  color: #64748b;
+}
+
+.dashboard {
+  display: grid;
+  grid-template-columns: 280px 1fr;
+  gap: 25px;
+  align-items: start;
+}
+
+.sidebar,
+.main-panel {
+  background: white;
+  padding: 20px;
+  border-radius: 12px;
+  box-shadow: 0 2px 10px #0002;
+}
+
+.summary h2,
+.add-guest h2,
+.guest-table h2 {
+  color: #2563eb;
+  margin-top: 0;
+}
+
+.summary-card {
+  background: #eff6ff;
+  padding: 12px;
+  margin: 12px 0;
+  border-radius: 8px;
+}
+
+.summary-card h3 {
+  font-size: 14px;
+  color: #475569;
+  margin: 0;
+}
+
+.summary-card p {
+  font-size: 25px;
+  font-weight: bold;
+  color: #2563eb;
+  margin: 8px 0 0;
+}
+
+.add-guest {
+  background: #f8fafc;
+  padding: 20px;
+  border-radius: 10px;
+  margin-bottom: 25px;
+}
+
+.add-guest form {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 10px;
+}
+
+input {
+  padding: 12px;
+  border: 1px solid #cbd5e1;
+  border-radius: 6px;
+  font-size: 15px;
+  flex: 1;
+  min-width: 150px;
+}
+
+button {
+  background: #2563eb;
+  color: white;
+  padding: 12px 20px;
+  border: none;
+  border-radius: 6px;
+  cursor: pointer;
+}
+
+button:hover {
+  background: #1d4ed8;
+}
+
+.guest-row {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  gap: 12px;
+  flex-wrap: wrap;
+  background: #f8fafc;
+  border: 1px solid #e2e8f0;
+  padding: 15px;
+  margin: 12px 0;
+  border-radius: 8px;
+}
+
+.guest-row h3 {
+  color: #1e40af;
+  margin: 0 0 6px;
+}
+
+.guest-row p {
+  margin: 5px 0;
+  color: #64748b;
+}
+
+.status {
+  padding: 7px 12px;
+  border-radius: 20px;
+  font-size: 13px;
+  font-weight: bold;
+}
+
+.confirmed {
+  background: #dcfce7;
+  color: #15803d;
+}
+
+.pending {
+  background: #fef3c7;
+  color: #92400e;
+}
+
+.declined {
+  background: #fee2e2;
+  color: #b91c1c;
+}
+
+@media (max-width: 750px) {
+  .dashboard {
+    grid-template-columns: 1fr;
+  }
+
+  .add-guest form {
+    flex-direction: column;
+  }
+
+  input {
+    width: 100%;
+  }
+}
