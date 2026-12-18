@@ -1,6 +1,7 @@
 
 import React from "react";
 import useFetchData from "../hooks/useFetchData";
+import Spinner from "./Spinner";
 
 function MemberList() {
   const {
@@ -11,8 +12,8 @@ function MemberList() {
     "https://jsonplaceholder.typicode.com/users?_limit=6"
   );
 
-  if (loading) return <p>Loading Members...</p>;
-  if (error) return <p>Error: {error}</p>;
+  if (loading) return <Spinner />;
+  if (error) return <p>{error}</p>;
 
   return (
     <div>

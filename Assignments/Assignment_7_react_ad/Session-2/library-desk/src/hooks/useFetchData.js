@@ -5,7 +5,9 @@ function useFetchData(url) {
   const [data, setData] = useState([]);
   const [loading, setLoading] = useState(true);
   const [error, setError] = useState("");
+  const [lastUpdated, setLastUpdated] = useState(null);
 
+  // First useEffect: Fetch API data
   useEffect(() => {
     let ignore = false;
 
@@ -17,7 +19,7 @@ function useFetchData(url) {
         const response = await fetch(url);
 
         if (!response.ok) {
-          throw new Error("Failed to fetch data");
+          throw new Error("Could not load data");
         }
 
         const result = await response.json();
@@ -27,7 +29,7 @@ function useFetchData(url) {
         }
       } catch (err) {
         if (!ignore) {
-          setError(err.message);
+          setError("Could not load data");
         }
       } finally {
         if (!ignore) {
@@ -43,7 +45,19 @@ function useFetchData(url) {
     };
   }, [url]);
 
-  return { data, loading, error };
+  // Second useEffect: Track last successful update
+  useEffect(() => {
+    if (data.length > 0) {
+      setLastUpdated(new Date());
+    }
+  }, [data]);
+
+  return {
+    data,
+    loading,
+    error,
+    lastUpdated
+  };
 }
 
 export default useFetchData;

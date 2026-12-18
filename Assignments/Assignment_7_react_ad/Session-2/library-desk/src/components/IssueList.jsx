@@ -1,6 +1,7 @@
 
 import React from "react";
 import useFetchData from "../hooks/useFetchData";
+import Spinner from "./Spinner";
 
 function IssueList() {
   const {
@@ -11,8 +12,8 @@ function IssueList() {
     "https://jsonplaceholder.typicode.com/todos?_limit=10"
   );
 
-  if (loading) return <p>Loading Issues...</p>;
-  if (error) return <p>Error: {error}</p>;
+  if (loading) return <Spinner />;
+  if (error) return <p>{error}</p>;
 
   return (
     <div>

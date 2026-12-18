@@ -9,12 +9,16 @@ import "./App.css";
 
 function App() {
   const [showMembers, setShowMembers] = useState(true);
+  const [shelf, setShelf] = useState(1);
 
   return (
     <div className="app">
       <h1>Library Management Desk</h1>
 
-      <BookList />
+      <BookList
+        shelf={shelf}
+        setShelf={setShelf}
+      />
 
       <hr />
 
