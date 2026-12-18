@@ -1,0 +1,24 @@
+
+.guest-container {
+  padding: 25px;
+  text-align: center;
+}
+
+.guest-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(250px, 1fr));
+  gap: 20px;
+}
+
+.guest-card {
+  background: white;
+  color: #222;
+  padding: 20px;
+  border-radius: 12px;
+  box-shadow: 0 3px 12px #0002;
+  text-align: left;
+}
+
+.guest-card h3 {
+  color: #2563eb;
+}
